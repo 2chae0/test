@@ -1,532 +1,97 @@
 <!DOCTYPE html>
 <html lang="ko">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>팔로워 1500명 달성! 🎉</title>
-  <style>
-    @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;700;900&display=swap');
-
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-
-    body {
-      font-family: 'Noto Sans KR', sans-serif;
-      background: linear-gradient(135deg, #f5f0ff 0%, #fff0f5 50%, #f0f5ff 100%);
-      min-height: 100vh;
-      overflow-x: hidden;
-    }
-
-    /* 상단 헤더 */
-    .hero {
-      background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045);
-      color: white;
-      text-align: center;
-      padding: 60px 20px 80px;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .hero::before {
-      content: '';
-      position: absolute;
-      top: -50%; left: -50%;
-      width: 200%; height: 200%;
-      background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 60%);
-      animation: shimmer 4s infinite;
-    }
-
-    @keyframes shimmer {
-      0%, 100% { transform: translate(0, 0); }
-      50% { transform: translate(10%, 10%); }
-    }
-
-    .hero-emoji { font-size: 72px; display: block; margin-bottom: 16px; animation: bounce 1.5s infinite; }
-
-    @keyframes bounce {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-12px); }
-    }
-
-    .hero h1 {
-      font-size: clamp(28px, 6vw, 52px);
-      font-weight: 900;
-      letter-spacing: -1px;
-      text-shadow: 0 2px 10px rgba(0,0,0,0.2);
-    }
-
-    .hero h1 span {
-      background: rgba(255,255,255,0.25);
-      padding: 0 12px;
-      border-radius: 8px;
-    }
-
-    .hero p {
-      margin-top: 14px;
-      font-size: clamp(14px, 3vw, 18px);
-      opacity: 0.92;
-    }
-
-    .hero-stats {
-      display: inline-flex;
-      gap: 20px;
-      margin-top: 30px;
-      background: rgba(255,255,255,0.18);
-      border-radius: 50px;
-      padding: 12px 30px;
-      backdrop-filter: blur(8px);
-    }
-
-    .stat { text-align: center; }
-    .stat-num { font-size: 28px; font-weight: 900; display: block; }
-    .stat-label { font-size: 12px; opacity: 0.85; }
-
-    /* 물결 구분선 */
-    .wave {
-      display: block;
-      width: 100%;
-      height: 60px;
-      background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045);
-      clip-path: ellipse(55% 100% at 50% 0%);
-      margin-top: -1px;
-    }
-
-    /* 메인 컨텐츠 */
-    .container {
-      max-width: 720px;
-      margin: 0 auto;
-      padding: 20px 20px 60px;
-    }
-
-    /* 응원 메시지 작성 폼 */
-    .form-card {
-      background: white;
-      border-radius: 24px;
-      padding: 36px;
-      box-shadow: 0 8px 40px rgba(131, 58, 180, 0.12);
-      margin-bottom: 40px;
-      border: 1px solid rgba(131, 58, 180, 0.08);
-    }
-
-    .form-card h2 {
-      font-size: 22px;
-      font-weight: 700;
-      color: #222;
-      margin-bottom: 6px;
-    }
-
-    .form-card p { color: #888; font-size: 14px; margin-bottom: 24px; }
-
-    .input-group { margin-bottom: 16px; }
-
-    .input-group label {
-      display: block;
-      font-size: 13px;
-      font-weight: 700;
-      color: #555;
-      margin-bottom: 8px;
-    }
-
-    .input-group input,
-    .input-group textarea {
-      width: 100%;
-      padding: 14px 16px;
-      border: 2px solid #f0e6ff;
-      border-radius: 12px;
-      font-size: 15px;
-      font-family: 'Noto Sans KR', sans-serif;
-      color: #333;
-      outline: none;
-      transition: border-color 0.2s, box-shadow 0.2s;
-      resize: none;
-      background: #fdfaff;
-    }
-
-    .input-group input:focus,
-    .input-group textarea:focus {
-      border-color: #833ab4;
-      box-shadow: 0 0 0 4px rgba(131, 58, 180, 0.1);
-      background: white;
-    }
-
-    .input-group textarea { height: 110px; }
-
-    .char-count {
-      text-align: right;
-      font-size: 12px;
-      color: #bbb;
-      margin-top: 4px;
-    }
-
-    /* 이모지 선택 */
-    .emoji-picker {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 20px;
-    }
-
-    .emoji-btn {
-      font-size: 22px;
-      width: 46px; height: 46px;
-      border: 2px solid #f0e6ff;
-      border-radius: 12px;
-      background: #fdfaff;
-      cursor: pointer;
-      transition: all 0.15s;
-      display: flex; align-items: center; justify-content: center;
-    }
-
-    .emoji-btn:hover, .emoji-btn.active {
-      border-color: #833ab4;
-      background: #f5eaff;
-      transform: scale(1.1);
-    }
-
-    .submit-btn {
-      width: 100%;
-      padding: 16px;
-      background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045);
-      color: white;
-      border: none;
-      border-radius: 14px;
-      font-size: 16px;
-      font-weight: 700;
-      font-family: 'Noto Sans KR', sans-serif;
-      cursor: pointer;
-      transition: opacity 0.2s, transform 0.1s;
-      letter-spacing: 0.5px;
-    }
-
-    .submit-btn:hover { opacity: 0.92; transform: translateY(-1px); }
-    .submit-btn:active { transform: translateY(0); }
-
-    /* 메시지 목록 */
-    .messages-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 20px;
-    }
-
-    .messages-header h2 { font-size: 20px; font-weight: 700; color: #222; }
-
-    .count-badge {
-      background: linear-gradient(135deg, #833ab4, #fd1d1d);
-      color: white;
-      font-size: 13px;
-      font-weight: 700;
-      padding: 4px 14px;
-      border-radius: 50px;
-    }
-
-    .message-card {
-      background: white;
-      border-radius: 20px;
-      padding: 24px;
-      margin-bottom: 16px;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
-      border: 1px solid rgba(131, 58, 180, 0.07);
-      animation: fadeUp 0.4s ease;
-      position: relative;
-      overflow: hidden;
-    }
-
-    .message-card::before {
-      content: '';
-      position: absolute;
-      left: 0; top: 0; bottom: 0;
-      width: 4px;
-      background: linear-gradient(180deg, #833ab4, #fcb045);
-      border-radius: 4px 0 0 4px;
-    }
-
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(16px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-
-    .message-meta {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-      margin-bottom: 12px;
-    }
-
-    .avatar {
-      width: 40px; height: 40px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #833ab4, #fd1d1d, #fcb045);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 18px;
-      flex-shrink: 0;
-    }
-
-    .message-author { font-weight: 700; font-size: 15px; color: #222; }
-    .message-time { font-size: 12px; color: #bbb; margin-top: 2px; }
-
-    .message-text { font-size: 15px; color: #444; line-height: 1.7; }
-
-    .no-messages {
-      text-align: center;
-      padding: 60px 20px;
-      color: #bbb;
-    }
-
-    .no-messages .icon { font-size: 48px; display: block; margin-bottom: 12px; }
-    .no-messages p { font-size: 15px; }
-
-    /* 토스트 알림 */
-    .toast {
-      position: fixed;
-      bottom: 30px;
-      left: 50%;
-      transform: translateX(-50%) translateY(100px);
-      background: #222;
-      color: white;
-      padding: 14px 28px;
-      border-radius: 50px;
-      font-size: 14px;
-      font-weight: 700;
-      z-index: 1000;
-      transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-      white-space: nowrap;
-    }
-
-    .toast.show { transform: translateX(-50%) translateY(0); }
-
-    /* 반짝이 효과 */
-    .confetti-container {
-      position: fixed;
-      top: 0; left: 0;
-      width: 100%; height: 100%;
-      pointer-events: none;
-      z-index: 999;
-    }
-
-    .confetti-piece {
-      position: absolute;
-      width: 10px; height: 10px;
-      border-radius: 2px;
-      animation: confettiFall linear forwards;
-    }
-
-    @keyframes confettiFall {
-      0%   { transform: translateY(-20px) rotate(0deg); opacity: 1; }
-      100% { transform: translateY(100vh) rotate(720deg); opacity: 0; }
-    }
-
-    @media (max-width: 500px) {
-      .form-card { padding: 24px 18px; }
-      .hero { padding: 40px 16px 60px; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>건축법규 검색 — 현상설계 업무용</title>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
+<header class="topbar">
+  <h1>건축법규 검색</h1>
+  <p class="topbar-sub">현상설계 업무용 · 건축법규 매핑 DB 기반</p>
+</header>
 
-  <!-- 상단 히어로 -->
-  <section class="hero">
-    <span class="hero-emoji">🎉</span>
-    <h1>팔로워 <span>1,500명</span> 달성!</h1>
-    <p>함께해 주셔서 진심으로 감사해요 💜</p>
-    <div class="hero-stats">
-      <div class="stat">
-        <span class="stat-num" id="follower-count">1,500</span>
-        <span class="stat-label">팔로워</span>
-      </div>
-      <div style="width:1px;background:rgba(255,255,255,0.3);"></div>
-      <div class="stat">
-        <span class="stat-num" id="msg-count">0</span>
-        <span class="stat-label">응원 메시지</span>
-      </div>
-    </div>
-  </section>
+<main class="wrap">
+  <section class="filter-panel" id="filterPanel">
+    <form id="filterForm">
+      <div class="filter-grid">
+        <div class="field required">
+          <label for="fUse">용도 <span class="req-mark">*</span></label>
+          <select id="fUse" required>
+            <option value="" disabled selected>선택하세요</option>
+          </select>
+        </div>
 
-  <div class="wave"></div>
+        <div class="field required">
+          <label for="fZone">지역지구 <span class="req-mark">*</span></label>
+          <select id="fZone" required>
+            <option value="" disabled selected>선택하세요</option>
+          </select>
+        </div>
 
-  <div class="container">
+        <div class="field">
+          <label for="fPublicPrivate">공공/민간</label>
+          <select id="fPublicPrivate">
+            <option value="">선택 안 함</option>
+            <option value="공공">공공</option>
+            <option value="민간">민간</option>
+          </select>
+        </div>
 
-    <!-- 메시지 작성 폼 -->
-    <div class="form-card">
-      <h2>응원 메시지 남기기 ✍️</h2>
-      <p>따뜻한 한 마디가 큰 힘이 돼요!</p>
+        <div class="field">
+          <label for="fLandArea">대지면적 (㎡)</label>
+          <input type="number" id="fLandArea" min="0" placeholder="예: 1000">
+        </div>
 
-      <div class="input-group">
-        <label>닉네임</label>
-        <input type="text" id="author" placeholder="예) 인스타 팬 😊" maxlength="20" />
-      </div>
+        <div class="field">
+          <label for="fTotalFloorArea">연면적 (㎡)</label>
+          <input type="number" id="fTotalFloorArea" min="0" placeholder="예: 5000">
+        </div>
 
-      <div class="input-group">
-        <label>응원 이모지 선택</label>
-        <div class="emoji-picker" id="emoji-picker">
-          <button class="emoji-btn active" data-emoji="🎉">🎉</button>
-          <button class="emoji-btn" data-emoji="💜">💜</button>
-          <button class="emoji-btn" data-emoji="🔥">🔥</button>
-          <button class="emoji-btn" data-emoji="✨">✨</button>
-          <button class="emoji-btn" data-emoji="🙌">🙌</button>
-          <button class="emoji-btn" data-emoji="😊">😊</button>
-          <button class="emoji-btn" data-emoji="💪">💪</button>
-          <button class="emoji-btn" data-emoji="🌸">🌸</button>
+        <div class="field">
+          <label for="fAboveFloors">지상층수</label>
+          <input type="number" id="fAboveFloors" min="0" placeholder="예: 5">
+        </div>
+
+        <div class="field">
+          <label for="fBelowFloors">지하층수</label>
+          <input type="number" id="fBelowFloors" min="0" placeholder="예: 2">
+        </div>
+
+        <div class="field">
+          <label for="fHeight">높이 (m)</label>
+          <input type="number" id="fHeight" min="0" step="0.1" placeholder="예: 20">
+        </div>
+
+        <div class="field">
+          <label for="fUnits">세대수</label>
+          <input type="number" id="fUnits" min="0" placeholder="예: 100">
         </div>
       </div>
 
-      <div class="input-group">
-        <label>응원 메시지</label>
-        <textarea id="message" placeholder="1500명 달성 진심으로 축하해요! 앞으로도 좋은 콘텐츠 부탁해요 🎊" maxlength="200"></textarea>
-        <div class="char-count"><span id="char-num">0</span> / 200</div>
+      <div class="filter-actions">
+        <span class="filter-hint" id="filterHint"></span>
+        <button type="submit" class="btn-primary" id="searchBtn">법규 검색</button>
       </div>
+    </form>
+  </section>
 
-      <button class="submit-btn" onclick="submitMessage()">응원 메시지 보내기 🚀</button>
-    </div>
+  <section class="results" id="resultsSection" hidden>
+    <div class="results-summary" id="resultsSummary"></div>
+    <div id="accordionContainer"></div>
+  </section>
 
-    <!-- 메시지 목록 -->
-    <div class="messages-header">
-      <h2>받은 응원들 💌</h2>
-      <span class="count-badge" id="badge-count">0개</span>
-    </div>
+  <section class="empty-state" id="emptyState">
+    <p>용도와 지역지구를 선택하고 <strong>법규 검색</strong>을 눌러주세요.</p>
+  </section>
+</main>
 
-    <div id="messages-list">
-      <div class="no-messages" id="no-msg">
-        <span class="icon">💬</span>
-        <p>아직 응원 메시지가 없어요.<br>첫 번째 응원을 남겨보세요!</p>
-      </div>
-    </div>
+<footer class="page-footer">
+  <p>본 사이트는 참고용이며, 실제 인허가 시 법제처 원문 및 관할 지자체 조례를 반드시 확인하세요.</p>
+</footer>
 
-  </div>
-
-  <!-- 토스트 -->
-  <div class="toast" id="toast"></div>
-
-  <!-- 반짝이 컨테이너 -->
-  <div class="confetti-container" id="confetti"></div>
-
-  <script>
-    const COLORS = ['#833ab4','#fd1d1d','#fcb045','#a855f7','#ec4899','#3b82f6'];
-    let selectedEmoji = '🎉';
-
-    // 초기 데모 메시지
-    const defaultMessages = [
-      { author: '인스타 팬', emoji: '🎉', text: '1500명 달성 진심으로 축하해요! 항상 좋은 콘텐츠 감사해요 💜', time: Date.now() - 3600000 },
-      { author: '응원하는 사람', emoji: '🔥', text: '앞으로 10000명도 금방이에요! 화이팅!!', time: Date.now() - 1800000 },
-    ];
-
-    let messages = JSON.parse(localStorage.getItem('insta-messages') || 'null') || defaultMessages;
-
-    function saveMessages() {
-      localStorage.setItem('insta-messages', JSON.stringify(messages));
-    }
-
-    function formatTime(ts) {
-      const d = new Date(ts);
-      const now = new Date();
-      const diff = Math.floor((now - d) / 1000);
-      if (diff < 60) return '방금 전';
-      if (diff < 3600) return Math.floor(diff / 60) + '분 전';
-      if (diff < 86400) return Math.floor(diff / 3600) + '시간 전';
-      return `${d.getMonth()+1}월 ${d.getDate()}일`;
-    }
-
-    function getInitial(name) {
-      return name ? name[0] : '?';
-    }
-
-    function renderMessages() {
-      const list = document.getElementById('messages-list');
-      const noMsg = document.getElementById('no-msg');
-      const count = messages.length;
-
-      document.getElementById('msg-count').textContent = count;
-      document.getElementById('badge-count').textContent = count + '개';
-
-      if (count === 0) {
-        list.innerHTML = '';
-        list.appendChild(noMsg);
-        return;
-      }
-
-      list.innerHTML = '';
-      [...messages].reverse().forEach(m => {
-        const card = document.createElement('div');
-        card.className = 'message-card';
-        card.innerHTML = `
-          <div class="message-meta">
-            <div class="avatar">${m.emoji}</div>
-            <div>
-              <div class="message-author">${escapeHtml(m.author || '익명')}</div>
-              <div class="message-time">${formatTime(m.time)}</div>
-            </div>
-          </div>
-          <div class="message-text">${escapeHtml(m.text)}</div>
-        `;
-        list.appendChild(card);
-      });
-    }
-
-    function escapeHtml(str) {
-      return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
-    }
-
-    function submitMessage() {
-      const author = document.getElementById('author').value.trim() || '익명';
-      const text = document.getElementById('message').value.trim();
-
-      if (!text) { showToast('응원 메시지를 입력해주세요! 💬'); return; }
-
-      messages.push({ author, emoji: selectedEmoji, text, time: Date.now() });
-      saveMessages();
-      renderMessages();
-
-      document.getElementById('author').value = '';
-      document.getElementById('message').value = '';
-      document.getElementById('char-num').textContent = '0';
-
-      showToast('응원 메시지가 전달됐어요! 감사해요 💜');
-      launchConfetti();
-    }
-
-    function showToast(msg) {
-      const toast = document.getElementById('toast');
-      toast.textContent = msg;
-      toast.classList.add('show');
-      setTimeout(() => toast.classList.remove('show'), 2800);
-    }
-
-    function launchConfetti() {
-      const container = document.getElementById('confetti');
-      for (let i = 0; i < 60; i++) {
-        const piece = document.createElement('div');
-        piece.className = 'confetti-piece';
-        piece.style.cssText = `
-          left: ${Math.random() * 100}%;
-          top: -10px;
-          background: ${COLORS[Math.floor(Math.random() * COLORS.length)]};
-          width: ${6 + Math.random() * 8}px;
-          height: ${6 + Math.random() * 8}px;
-          border-radius: ${Math.random() > 0.5 ? '50%' : '2px'};
-          animation-duration: ${1.2 + Math.random() * 1.8}s;
-          animation-delay: ${Math.random() * 0.5}s;
-        `;
-        container.appendChild(piece);
-        piece.addEventListener('animationend', () => piece.remove());
-      }
-    }
-
-    // 이모지 선택
-    document.getElementById('emoji-picker').addEventListener('click', e => {
-      const btn = e.target.closest('.emoji-btn');
-      if (!btn) return;
-      document.querySelectorAll('.emoji-btn').forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
-      selectedEmoji = btn.dataset.emoji;
-    });
-
-    // 글자 수 카운트
-    document.getElementById('message').addEventListener('input', function() {
-      document.getElementById('char-num').textContent = this.value.length;
-    });
-
-    // 초기 렌더링
-    renderMessages();
-    launchConfetti();
-  </script>
+<script src="data.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
